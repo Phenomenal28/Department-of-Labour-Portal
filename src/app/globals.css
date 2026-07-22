@@ -1,26 +1,155 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Raw HSL channels — used by hsl(var(--*)) references below
+       and by base-layer CSS that needs alpha (e.g. outline-color). */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 12%;
+    --primary: 139 69% 19%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 51 100% 50%;
+    --secondary-foreground: 0 0% 12%;
+    --muted: 120 10% 95%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 51 100% 50%;
+    --accent-foreground: 0 0% 12%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 85%;
+    --input: 0 0% 85%;
+    --ring: 139 69% 19%;
+    --chart-1: 139 69% 19%;
+    --chart-2: 51 100% 50%;
+    --chart-3: 0 0% 20%;
+    --chart-4: 43 96% 46%;
+    --chart-5: 120 10% 40%;
+    --radius: 0.375rem;
+    --font-heading: 'Merriweather', serif;
+    --font-body: 'Roboto', sans-serif;
+    --font-display: 'Merriweather', serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sidebar-background: 139 69% 19%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 51 100% 50%;
+    --sidebar-primary-foreground: 0 0% 12%;
+    --sidebar-accent: 139 100% 15%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 139 50% 25%;
+    --sidebar-ring: 51 100% 50%;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme {
+  /* Government brand palette (direct HSL values so Tailwind v4
+     opacity modifiers like bg-primary/90 work correctly). */
+  --color-gov-green: hsl(139 69% 19%);
+  --color-gov-green-dark: hsl(139 100% 15%);
+  --color-gov-gold: hsl(51 100% 50%);
+  --color-gov-gold-dark: hsl(43 96% 46%);
+  --color-gov-neutral: hsl(0 0% 20%);
+  --color-gov-cream: hsl(60 33% 96%);
+  --color-gov-light: hsl(120 10% 95%);
+
+  /* shadcn-style semantic tokens. Defined directly as full HSL
+     colors so utilities such as `bg-primary` and `bg-primary/90`
+     resolve without wrapping in another var. */
+  --color-background: hsl(0 0% 100%);
+  --color-foreground: hsl(0 0% 12%);
+  --color-card: hsl(0 0% 100%);
+  --color-card-foreground: hsl(0 0% 12%);
+  --color-popover: hsl(0 0% 100%);
+  --color-popover-foreground: hsl(0 0% 12%);
+  --color-primary: hsl(139 69% 19%);
+  --color-primary-foreground: hsl(0 0% 100%);
+  --color-secondary: hsl(51 100% 50%);
+  --color-secondary-foreground: hsl(0 0% 12%);
+  --color-muted: hsl(120 10% 95%);
+  --color-muted-foreground: hsl(0 0% 40%);
+  --color-accent: hsl(51 100% 50%);
+  --color-accent-foreground: hsl(0 0% 12%);
+  --color-destructive: hsl(0 84.2% 60.2%);
+  --color-destructive-foreground: hsl(0 0% 98%);
+  --color-border: hsl(0 0% 85%);
+  --color-input: hsl(0 0% 85%);
+  --color-ring: hsl(139 69% 19%);
+  --color-chart-1: hsl(139 69% 19%);
+  --color-chart-2: hsl(51 100% 50%);
+  --color-chart-3: hsl(0 0% 20%);
+  --color-chart-4: hsl(43 96% 46%);
+  --color-chart-5: hsl(120 10% 40%);
+  --color-sidebar-background: hsl(139 69% 19%);
+  --color-sidebar-foreground: hsl(0 0% 100%);
+  --color-sidebar-primary: hsl(51 100% 50%);
+  --color-sidebar-primary-foreground: hsl(0 0% 12%);
+  --color-sidebar-accent: hsl(139 100% 15%);
+  --color-sidebar-accent-foreground: hsl(0 0% 100%);
+  --color-sidebar-border: hsl(139 50% 25%);
+  --color-sidebar-ring: hsl(51 100% 50%);
+
+  --font-family-heading: 'Merriweather', serif;
+  --font-family-body: 'Roboto', sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+    outline-color: hsl(var(--ring) / 50%);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+/* ---------- Component utilities ---------- */
+
+.gov-gradient {
+  background: linear-gradient(135deg, hsl(139 69% 19%) 0%, hsl(139 100% 15%) 100%);
+}
+
+.gov-gold-gradient {
+  background: linear-gradient(135deg, hsl(51 100% 50%) 0%, hsl(43 96% 46%) 100%);
+}
+
+.gov-text-shadow {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.gov-card {
+  border-radius: 8px;
+}
+
+.gov-card-hover {
+  transition: all 0.3s ease;
+}
+.gov-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 100, 0, 0.15);
+}
+
+/* ---------- Animations ---------- */
+
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ---------- Print ---------- */
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
 }
